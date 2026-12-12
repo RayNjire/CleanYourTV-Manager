@@ -21,3 +21,10 @@ bench-results/
 *.aab
 launcher/hs_err_pid*.log
 launcher/replay_pid*.log
+
+# Local web-manager dependencies and generated frontend output.
+manager/frontend/node_modules/
+manager/frontend/dist/
+manager/frontend/.vite/
+manager/.venv/
+manager/.runtime/

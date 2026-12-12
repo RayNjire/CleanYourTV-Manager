@@ -1,3 +1,17 @@
+# Clean Your TV Manager
+
+A local web app that guides you through setting up and managing a TV with the launcher and tools from [Gathin's CleanYourTV project](https://github.com/Gathin23/cleanyourtv). This repository builds on that project, which is credited under its [MIT license](LICENSE). The manager is maintained separately; updates from upstream must be reviewed and incorporated manually.
+
+> **Preview and disclaimer:** The manager can check software on your computer and demonstrate its workflows, but it cannot yet discover or connect to a TV, install or change the launcher, transfer wallpapers, back up a TV, or restore it. Demo results are fictional. Do not rely on this preview to make or reverse changes to a TV. The original project's instructions below describe its own tools, not capabilities already available in the manager.
+
+**Run on Windows:** Install [Python 3.11+](https://www.python.org/downloads/windows/), [Node.js 24.12+](https://nodejs.org/en/download), and configure Laravel Herd for the friendly address once. Then open `Start Manager.cmd` from this checkout. For Herd setup, alternatives without Herd, Real and Demo modes, and test commands, see the [manager guide](manager/frontend/README.md).
+
+---
+
+# Original CleanYourTV documentation
+
+The following documentation is from the upstream project and describes its launcher and tools.
+
 <p align="center">
   <a href="https://cleanyour.tv"><img src="https://raw.githubusercontent.com/Gathin23/cleanyourtv/main/docs/banner.png" alt="CleanYourTV. Your TV, minus the ads. Strip the bloatware from any Android TV or Google TV over Wi-Fi and replace the ad-filled home screen with a clean launcher that looks like an Apple TV. No root, no cable, nothing uninstalled, and a one-line restore." width="800"></a>
 </p>
