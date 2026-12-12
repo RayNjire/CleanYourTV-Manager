@@ -20,6 +20,8 @@ Source root: https://github.com/Gathin23/cleanyourtv/tree/3de030ded68a046cd45a79
 
 The six active welcome examples are Ambient Glass, Ridgelines, Scenes, Twilight, Midnight Glass and Stockholm. Glass Gallery and Cinematic are retained as source copies but are no longer displayed on Welcome.
 
+The illustrative [social preview](../social-preview.png) was AI-edited using the Coastal Train wallpaper and launcher screenshots as references. Its app tiles are generated representations; app names and logos belong to their respective owners. The wallpaper's source is listed in the [sample wallpaper credits](../wallpapers/CREDITS.md).
+
 Ambient Glass uses `/wallpapers/themes/ambient-glass/wallpapers/06-alpine-waterscape.jpg`, “Passo Falzarego, Italy” by Ales Krivec; see [its complete photo notices](../wallpapers/credits/ambient-glass.md). Scenes uses `/wallpapers/themes/scenes/wallpapers/01-dusk-peaks.jpg` under the [upstream MIT notices](../wallpapers/credits/scenes.md). Midnight Glass uses `/wallpapers/themes/midnight-glass/wallpapers/01-midnight-cinema.jpg`, an AI-generated illustration prompted by ruchira-edirisinghe. Stockholm uses `/wallpapers/themes/stockholm/wallpapers/04-bla-timmen.jpg`, an original code-generated CleanYourTV illustration. The mobile hero displays the same wallpapers without blur.
 
 Complete wallpaper notices are preserved in [the collection credits](../wallpapers/credits/README.md), including each theme's separate credits where supplied. Retain the individual image terms; these include CC0, Unsplash and upstream MIT notices. Screenshot/theme source follows the repository's MIT license unless separately noted. App names, logos and trademarks belong to their respective owners; their appearance implies no endorsement.
