@@ -6,6 +6,16 @@ A local web app that guides you through setting up and managing a TV with the la
 
 **Run on Windows:** Install [Python 3.11+](https://www.python.org/downloads/windows/), [Node.js 24.12+](https://nodejs.org/en/download), and configure Laravel Herd for the friendly address once. Then open `Start Manager.cmd` from this checkout. For Herd setup, alternatives without Herd, Real and Demo modes, and test commands, see the [manager guide](manager/frontend/README.md).
 
+## Manager screenshots
+
+The setup, devices and library screenshots use Demo mode: devices and results are fictional, and no TV was contacted. Select an image to view it at full size.
+
+| Welcome | New TV setup |
+| --- | --- |
+| [![Welcome screen](manager/frontend/public/screenshots/welcome.png)](manager/frontend/public/screenshots/welcome.png) | [![New TV setup in Demo mode](manager/frontend/public/screenshots/new-tv-setup.png)](manager/frontend/public/screenshots/new-tv-setup.png) |
+| **My devices** | **Wallpaper Library** |
+| [![My devices in Demo mode](manager/frontend/public/screenshots/my-devices.png)](manager/frontend/public/screenshots/my-devices.png) | [![Wallpaper Library in Demo mode](manager/frontend/public/screenshots/wallpaper-library.png)](manager/frontend/public/screenshots/wallpaper-library.png) |
+
 ---
 
 # Original CleanYourTV documentation
