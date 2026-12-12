@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { lazy, Suspense, useEffect, useRef, useState } from "react";
 import { Icon } from "../components/Icons";
 import { TVConnection } from "../components/TVConnection";
 import { AppInventory, exampleApps } from "../components/AppInventory";
@@ -27,6 +27,8 @@ import { WallpaperLibrary } from "./WallpaperLibrary";
 import { PersonalizationPanel } from "../components/PersonalizationPanel";
 import { useSync } from "../components/SyncContext";
 import { Toast } from "../components/Toast";
+
+const CompletionScene = lazy(() => import("../components/CompletionScene"));
 
 interface SetupWizardProps {
     active: boolean;
@@ -1375,6 +1377,13 @@ export function SetupWizard({
                     </section>
                 ) : complete ? (
                     <section className="wizard-content">
+                        <Suspense fallback={
+                            <div className="completion-scene" aria-hidden="true">
+                                <img className="completion-scene-fallback" src="/wallpapers/coastal-train.jpg" alt="" />
+                            </div>
+                        }>
+                            <CompletionScene active={active} />
+                        </Suspense>
                         <h2>Your decisions have been reviewed</h2>
                         <p>
                             The complete manager would save the verified result
