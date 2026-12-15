@@ -28,3 +28,6 @@ manager/frontend/dist/
 manager/frontend/.vite/
 manager/.venv/
 manager/.runtime/
+
+# Local project history and design references stay on this computer.
+/local-project/
