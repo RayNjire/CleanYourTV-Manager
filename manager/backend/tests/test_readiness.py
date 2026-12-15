@@ -1,6 +1,7 @@
 """Readiness and API boundary checks using fake tools, never a TV."""
 import asyncio
 import importlib
+import io
 import json
 import os
 from pathlib import Path
@@ -38,6 +39,17 @@ def request(path, method='GET', body=None, headers=None):
 
 
 class ToolChecks(unittest.TestCase):
+    def test_packaged_checker_looks_for_a_separate_python(self):
+        with patch.object(readiness.sys, 'frozen', True, create=True), patch.object(readiness.shutil, 'which', return_value=None):
+            self.assertEqual(readiness.check_python()['status'], 'missing')
+        with patch.object(readiness.sys, 'frozen', True, create=True), patch.object(readiness.shutil, 'which', return_value='python.exe'), patch.object(readiness, 'version_output', return_value='Python 3.12.3') as probe:
+            check = readiness.check_python()
+            self.assertEqual(check['status'], 'passed')
+            self.assertEqual(check['location'], 'python.exe')
+            probe.assert_called_once_with('python.exe', '--version')
+        with patch.object(readiness.sys, 'frozen', True, create=True), patch.object(readiness.shutil, 'which', return_value='python.exe'), patch.object(readiness, 'version_output', return_value='Python 3.10.9'):
+            self.assertEqual(readiness.check_python()['status'], 'incompatible')
+
     def test_adb_runs_version_only_and_reports_missing_or_timeout(self):
         with tempfile.TemporaryDirectory() as folder:
             root = Path(folder)
@@ -91,6 +103,14 @@ class ToolChecks(unittest.TestCase):
 
 
 class ApiBoundaries(unittest.TestCase):
+    def test_only_desktop_startup_announces_ready(self):
+        with patch.dict(os.environ, {'CYTV_DESKTOP': '1'}), patch('sys.stdout', new_callable=io.StringIO) as output:
+            api.announce_desktop_startup()
+            self.assertEqual(output.getvalue(), 'CYTV_READY\n')
+        with patch.dict(os.environ, {'CYTV_DESKTOP': '0'}), patch('sys.stdout', new_callable=io.StringIO) as output:
+            api.announce_desktop_startup()
+            self.assertEqual(output.getvalue(), '')
+
     def test_rejects_untrusted_hosts_origins_and_cross_site_fetches(self):
         for headers in ({'host': 'attacker.test'}, {'origin': 'https://attacker.test'}, {'sec-fetch-site': 'cross-site'}):
             self.assertEqual(request('/api/health', headers=headers)[0], 403)

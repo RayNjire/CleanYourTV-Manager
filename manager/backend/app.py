@@ -23,6 +23,13 @@ hosts = {"cleanyourtv-manager.test", "cleanyourtv-manager.test:443", "cleanyourt
          "127.0.0.1:5187", "localhost:5187", "127.0.0.1:5188", "localhost:5188"}
 
 
+@app.on_event("startup")
+def announce_desktop_startup():
+    # The desktop shell waits for this child-process signal before loading the UI.
+    if os.environ.get("CYTV_DESKTOP") == "1":
+        print("CYTV_READY", flush=True)
+
+
 @app.middleware("http")
 async def local_only(request: Request, call_next):
     origin = request.headers.get("origin")
@@ -68,6 +75,6 @@ def readiness(body: CheckRequest, request: Request):
 
 
 # Production serves the built UI from the same process. Vite proxies /api in development.
-dist = Path(__file__).resolve().parents[1] / "frontend" / "dist"
+dist = Path(os.environ["CYTV_FRONTEND_DIR"]) if os.environ.get("CYTV_FRONTEND_DIR") else Path(__file__).resolve().parents[1] / "frontend" / "dist"
 if dist.is_dir():
     app.mount("/", StaticFiles(directory=dist, html=True), name="frontend")

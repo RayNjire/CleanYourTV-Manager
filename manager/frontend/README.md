@@ -1,19 +1,54 @@
 # Clean Your TV Manager
 
-Clean Your TV Manager is a local web app for guiding people through TV setup and management. The interface uses **React, TypeScript, Tailwind CSS and Vite**, with global CSS and GSAP animations. A **Python / FastAPI** service checks supported tools on the computer. It is a web app, not a desktop or mobile app.
+Clean Your TV Manager is a Windows desktop app for guiding people through TV setup and management. Its interface uses **React, TypeScript, Tailwind CSS and Vite**, with global CSS, GSAP animations and a Three.js completion scene. Electron provides the application window, and a local **Python / FastAPI** service checks supported tools on the computer. A browser-based development workflow remains available for development.
 
 The project builds on [Gathin's CleanYourTV](https://github.com/Gathin23/cleanyourtv), including its original Android TV launcher and tools, under the [MIT license](../../LICENSE). This manager is maintained separately. The original files remain outside `manager/` so upstream updates can be reviewed and incorporated manually; they are not applied automatically.
 
 > **Preview and disclaimer:** Computer checks and the interface work, but the manager cannot yet discover or connect to a TV, install or change the launcher, transfer wallpapers, back up a TV, or restore it. Demo results are fictional, and a draft is not evidence of changes to a TV. Do not rely on this preview to make or undo TV changes. The upstream project has its own separate instructions and tools; its capabilities are not automatically available through this manager.
 
-## What you need
+## Open or install the desktop preview
 
-- A Windows laptop or desktop, a modern browser, and an internet connection for the initial dependency downloads. The interface adapts to phone screens, but running the service on a phone is unsupported.
-- [Python 3.11 or newer](https://www.python.org/downloads/windows/) and [Node.js 24.12 or newer](https://nodejs.org/en/download), including npm. Restart the terminal after updating PATH.
-- For the friendly address and one-click startup, [Laravel Herd for Windows](https://herd.laravel.com/windows). You can also start the services manually without Herd, as described below.
+From the checkout folder, double-click **Start Manager.cmd** to open the locally built app, or **Install Manager.cmd** to open the locally built Windows installer. In this workspace, matching shortcuts are also available in the main project folder. Neither shortcut requires Herd or a browser. If a build is missing, follow the build instructions below. The installer is unsigned and has not yet been verified on a clean Windows computer.
+
+## What you need to develop the app
+
+- A Windows laptop or desktop and an internet connection for the initial dependency downloads. A modern browser is required for the browser development workflow. The interface adapts to phone screens, but running the service on a phone is unsupported.
+- [Python 3.11 or newer](https://www.python.org/downloads/windows/) and [Node.js 24 LTS](https://nodejs.org/en/download) (24.12 or newer within the 24.x series), including npm. Restart the terminal after updating PATH. The installer build currently fails with Node 26, so use Node 24 for desktop development and packaging.
+- For the optional browser development workflow and friendly address, [Laravel Herd for Windows](https://herd.laravel.com/windows). The desktop app does not need Herd.
 - Android tools are **not needed to open the app**. The wizard checks Python and ADB for an existing installation; a new launcher build also calls for JDK 17, Android SDK Platform 34 and Build Tools 34.0.0. These checks do not mean the manager can build or install the launcher yet.
 
-## Start the manager on Windows
+## Run the desktop app from source
+
+In PowerShell, start in the cloned repository root (`source` in this workspace). These commands create the local checker environment and build the interface:
+
+```powershell
+py -3 -m venv .\manager\.venv
+.\manager\.venv\Scripts\python.exe -m pip install -r .\manager\backend\requirements.txt
+Set-Location .\manager\frontend
+npm.cmd ci
+npm.cmd run build
+Set-Location ..\desktop
+npm.cmd ci
+npm.cmd start
+```
+
+The app opens in its own window and starts its local checker. Close the app to stop that checker. You do not need Laravel Herd for the desktop app. To start it again after dependencies are installed, open PowerShell in `manager/desktop` and run `npm.cmd start`. After changing frontend code, run `npm.cmd run build` again in `manager/frontend` before starting the desktop app. This build uses the production interface, so the local browser's Demo switch and Skip controls are unavailable.
+
+## Build the Windows installer
+
+After completing the source setup above, run these commands in PowerShell from `manager/desktop`:
+
+```powershell
+..\.venv\Scripts\python.exe -m pip install -r requirements-build.txt
+npm.cmd run build:backend
+npm.cmd run make
+```
+
+The generated installer is `manager/desktop/out/make/squirrel.windows/x64/Clean Your TV Manager Setup.exe` relative to the repository root. This build is unsigned, so Windows may show a security warning when opening it. Installation on a clean Windows computer has not yet been verified.
+
+The installer includes the checker and its Python runtime, so a person installing the app does not need to install Python or Node.js to open it. That bundled runtime is not a system Python installation and does not automatically satisfy Gathin's scripts, which still need separate integration. The app remains a preview: packaging it does not add TV operations or verified recovery.
+
+## Start the browser development version on Windows
 
 1. Install and start Laravel Herd. Configure the friendly address **once** in PowerShell:
 
@@ -21,7 +56,7 @@ The project builds on [Gathin's CleanYourTV](https://github.com/Gathin23/cleanyo
    herd proxy cleanyourtv-manager http://127.0.0.1:5187 --secure
    ```
 
-2. Open the cloned repository folder and double-click **Start Manager.cmd**. On first use, it creates `manager/.venv` and installs the Python and frontend dependencies. This requires an internet connection.
+2. From the cloned repository folder, run `powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\manager\scripts\start-manager.ps1`. On first use, it creates `manager/.venv` and installs the Python and frontend dependencies. This requires an internet connection.
 3. The browser opens **https://cleanyourtv-manager.test/**. Keep the launcher window open while using the manager. Press **Ctrl+C** there to stop the services started by that window; an already-running healthy service is reused.
 
 If startup fails, check the message in the launcher window and the logs in `manager/.runtime/`. The Python environment and runtime logs are not committed to Git.
@@ -73,9 +108,9 @@ Real computer checks work now. Real TV discovery, pairing, connections, identity
 
 ## Storage, privacy and interruption
 
-Appearance, demo nicknames, a validated wizard draft and per-device personalization drafts can be saved in browser storage. Personalization values are validated against the supported upstream keys/ranges; they are choices, not current-TV readings or applied-operation evidence. The draft saves choices, never addresses, pairing secrets or successful-operation claims. Resuming invalidates connection, installation, backup and control results. No TV operation automatically resumes.
+Appearance, demo nicknames, a validated wizard draft and per-device personalization drafts can be saved in the application's local web storage. The desktop app has separate storage from the browser version: browser drafts and preferences are not automatically copied into the desktop app, and the original browser data stays in place. Personalization values are validated against the supported upstream keys/ranges; they are choices, not current-TV readings or applied-operation evidence. The draft saves choices, never addresses, pairing secrets or successful-operation claims. Resuming invalidates connection, installation, backup and control results. No TV operation automatically resumes.
 
-Imported image bytes, proposed collections, individual-app choices and Demo jobs remain in tab memory. Reloading/closing the tab or switching mode discards jobs; a browser warning is requested while they are unfinished. The queue does not resume after a restart. Navigating between screens preserves them; closing/reloading loses them. Keep original image files. Browser imports do not reveal their absolute source path and never upload images or make them public. Trash retains a local image for Restore until reload and never changes originals or TV contents.
+Imported image bytes, proposed collections, individual-app choices and Demo jobs remain in the current window's memory. Reloading or closing the window, or switching mode, discards jobs; the browser version requests a warning while they are unfinished. The queue does not resume after a restart. Navigating between screens preserves them; closing or reloading loses them. Keep original image files. Imports do not reveal their absolute source path and never upload images or make them public. Trash retains a local image for Restore until reload and never changes originals or TV contents.
 
 The planned persistent library, private device records and verified backups belong in the computer user's data directory outside the checkout. They are **not implemented**. People sharing an OS account can access its files. There is no shared online gallery.
 
@@ -91,7 +126,9 @@ Windows laptops/desktops are the runtime target. The UI adapts to phones, but ru
 
 | Area | Purpose |
 |---|---|
-| Checkout `Start Manager.cmd`, `manager/scripts/start-manager.ps1` | One-click startup, prerequisite help and process ownership |
+| `manager/desktop/` | Electron window, local checker lifecycle and Windows packaging |
+| Checkout `Start Manager.cmd`, `Install Manager.cmd` | Open the local desktop build or installer |
+| `manager/scripts/start-manager.ps1` | Optional browser development startup, prerequisite help and process ownership |
 | `manager/backend/` | Loopback API, same-origin/session checks, read-only readiness probes, pinned dependencies |
 | `src/api.ts`, `src/requirementGuides.ts` | Validated readiness response and numbered installation instructions |
 | `src/components/DevelopmentContext.tsx`, `src/development.ts` | Local development mode guard |
@@ -121,3 +158,9 @@ Set-Location .\manager
 ```
 
 To check the production frontend build, run `npm.cmd run build` from `manager/frontend`. These checks do not establish that real TV operations or recovery work. The upstream project's separate test instructions appear in its own documentation.
+
+To run the desktop startup checks, open PowerShell in `manager/desktop` and run:
+
+```powershell
+npm.cmd test
+```

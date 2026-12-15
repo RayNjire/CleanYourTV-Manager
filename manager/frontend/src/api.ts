@@ -5,7 +5,7 @@ export type Readiness = { checks: ToolCheck[]; ready: boolean; checkedAt: string
 async function responseJson(response: Response): Promise<unknown> {
   if (!response.ok) {
     const body = await response.json().catch(() => null);
-    throw new Error(typeof body?.detail === 'string' ? body.detail : 'The local service did not respond. Close the manager window, start it again with Start Manager.cmd, then select Check again.');
+    throw new Error(typeof body?.detail === 'string' ? body.detail : 'The local service did not respond. Close and reopen Clean Your TV Manager, then select Check again.');
   }
   return response.json();
 }

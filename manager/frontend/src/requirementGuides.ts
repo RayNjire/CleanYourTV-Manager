@@ -12,12 +12,12 @@ export const requirementGuides: {
         id: "python",
         name: "Python",
         purpose:
-            "Runs the local service and the existing CleanYourTV tools on this computer.",
+            "Runs the existing CleanYourTV tools; the installed manager includes its own runtime for the checker.",
         steps: [
             "Open Python downloads using the button below. Choose the Windows installer for Python 3.11 or newer. If the check has already found a compatible Python installation, keep it.",
             "Run the installer and follow its instructions. Make the Python command or Windows Python launcher available when that option is offered.",
-            "Close the manager window and double-click Start Manager.cmd again. The startup window explains any missing service dependencies before opening the website.",
-            "Return here and select Check again. A successful result shows the Python version and executable used by the service.",
+            "Close and reopen the manager so it can read the updated environment.",
+            "Return here and select Check again. A successful result shows the Python version and location the checker found.",
         ],
         href: "https://www.python.org/downloads/",
         link: "Open Python downloads",

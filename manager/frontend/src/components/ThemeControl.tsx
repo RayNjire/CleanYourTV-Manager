@@ -191,8 +191,8 @@ export function ThemeControl({
                     connections, backups, transfers and recovery actions are not
                     implemented yet, so this build cannot change or restore a TV.
                     Do not rely on it to back up your TV settings. Setup
-                    choices can be saved in this browser; imported image bytes
-                    remain in the current tab. Local development also offers an
+                    choices can be saved on this computer; imported image bytes
+                    remain only until the manager is closed or reloaded. Local development also offers an
                     explicit Demo mode for reviewing fictional TV results.
                 </p>
                 <button
