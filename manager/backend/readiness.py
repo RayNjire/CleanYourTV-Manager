@@ -139,13 +139,33 @@ def check_sdk(roots):
     return result("sdk", "missing", "Android SDK was not found in its configured or standard location.")
 
 
+def check_python():
+    if not getattr(sys, "frozen", False):
+        return result("python", "passed" if sys.version_info >= (3, 11) else "incompatible",
+                      "This Python installation runs the local service.", sys.version.split()[0], sys.executable)
+
+    # A frozen executable contains Python but is not a usable Python installation.
+    executable = shutil.which("python") or shutil.which("python3")
+    if not executable:
+        return result("python", "missing", "No separate Python installation was found on PATH. The app's bundled runtime cannot run external Python scripts.")
+    try:
+        output = version_output(executable, "--version")
+        match = re.search(r"Python\s+(\d+)\.(\d+)(?:\.\d+)?", output)
+        if not match:
+            raise RuntimeError("Python did not report a readable version.")
+        compatible = (int(match[1]), int(match[2])) >= (3, 11)
+        return result("python", "passed" if compatible else "incompatible",
+                      "Python was found on PATH. Gathin's tools may still need a separate project environment.",
+                      match.group(0).split()[1], executable)
+    except (OSError, RuntimeError, subprocess.TimeoutExpired) as error:
+        return result("python", "error", "Python was found but could not report its version. " + str(error), location=executable)
+
+
 def inspect_computer(route):
     if route not in ("new", "existing"):
         raise ValueError("Unknown setup route.")
     roots = sdk_roots()
-    checks = [result("python", "passed" if sys.version_info >= (3, 11) else "incompatible",
-                     "This Python installation runs the local service.", sys.version.split()[0], sys.executable),
-              check_adb(roots)]
+    checks = [check_python(), check_adb(roots)]
     if route == "new":
         checks.extend([check_java(), check_sdk(roots)])
     return {"checks": checks, "ready": all(check["status"] == "passed" for check in checks),

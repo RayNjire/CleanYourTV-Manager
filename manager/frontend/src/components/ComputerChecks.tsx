@@ -64,12 +64,12 @@ export function ComputerChecks({
                 if (controller.signal.aborted && !timedOut) return;
                 setError(
                     timedOut
-                        ? "The check took too long. Restart Start Manager.cmd, then try again."
+                        ? "The check took too long. Close and reopen the manager, then try again."
                         : failure instanceof TypeError
-                          ? "The computer checker could not be reached. Close the manager terminal, open Start Manager.cmd again and retry. The same launcher starts both the website and its checker."
+                          ? "The computer checker could not be reached. Close and reopen the manager, then try again."
                           : failure instanceof Error
                             ? failure.message
-                            : "The computer check could not finish. Restart Start Manager.cmd and retry.",
+                            : "The computer check could not finish. Close and reopen the manager, then try again.",
                 );
             } finally {
                 clearTimeout(timeout);
@@ -102,7 +102,7 @@ export function ComputerChecks({
             </div>
             <p>
                 Keep this manager running on your Windows laptop or desktop.
-                Python runs its local service. Android Platform Tools provide
+                Python supports the local service and existing tools. Android Platform Tools provide
                 ADB for future TV connections.
                 {mode === "new"
                     ? " A new launcher build also needs JDK 17 and the Android SDK versions below."
